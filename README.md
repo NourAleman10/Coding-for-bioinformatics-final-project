@@ -11,7 +11,7 @@ https://doi.org/10.3168/jds.2026-28766
 Supplementary data:
 https://doi.org/10.5281/zenodo.20358152
 
-Download S1 and place it in data/raw/ with the name:
+Create a data/raw/ folder in the main project folder. Download S1 and place it there with the name:
 Supplementary Table S1.xlsx
 
 ## Requirements
