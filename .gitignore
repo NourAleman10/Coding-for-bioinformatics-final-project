@@ -1,0 +1,6 @@
+data/
+results/
+logs/
+.Rproj.user/
+.RData
+.Rhistory
