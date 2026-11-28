@@ -53,7 +53,13 @@ ui <- fluidPage(
       h4("Peptide sequences"),
       helpText("Showing the first 100 sequences. Download the full table below."),
       downloadButton("download_overlap", "Download all sequences"),
-      tableOutput("overlap_detail")
+      tableOutput("overlap_detail"),  
+      h3("Published peptide evidence"), 
+      helpText(   
+        "Exact sequence matches to a small reference list.",   
+        "A match does not prove biological activity in this sample." 
+        ), 
+      tableOutput("evidence_table")
     )
   )
 )
@@ -305,7 +311,7 @@ server <- function(input, output, session) {
     }
     
     boxplot(data[[input$metric]] ~ data$group,
-            xlab = "Bacterial group", ylab = label)
+            xlab = "Group", ylab = label)
     stripchart(data[[input$metric]] ~ data$group,
                vertical = TRUE, method = "jitter",
                add = TRUE, pch = 19, col = "blue")
@@ -316,6 +322,33 @@ server <- function(input, output, session) {
   })
   
   output$overlap_table <- renderTable({
+    output$evidence_table <- renderTable({
+      # Read the published peptide reference list
+      evidence <- read.csv(
+        "references/peptide_evidence.csv",
+        stringsAsFactors = FALSE
+      )
+      
+      # Use only peptides measured in at least one group
+      measured <- overlap_details()
+      measured <- measured[measured$groups_measured != "Not measured", ]
+      
+      # Compare whole sequences, ignoring letter case
+      measured$Peptide <- toupper(trimws(measured$Peptide))
+      evidence$peptide <- toupper(trimws(evidence$peptide))
+      
+      matches <- merge(
+        measured, evidence,
+        by.x = "Peptide", by.y = "peptide"
+      )
+      
+      validate(need(
+        nrow(matches) > 0,
+        "No measured exact matches found in the current reference list."
+      ))
+      
+      matches
+    })
     output$statistics_table <- renderTable({
       data <- sample_summary()
       

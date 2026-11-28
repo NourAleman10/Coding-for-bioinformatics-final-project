@@ -82,3 +82,16 @@ app also accepts compatible uploaded Excel files with other group names.
 The PCA and statistical views require sufficient sample data. The
 synthetic template has only two samples per group, so the app will
 not run the statistical tests for it.
+## Published peptide evidence lookup
+
+The app compares measured peptide sequences with the small reference
+list in references/peptide_evidence.csv. It reports exact sequence
+matches, the activity studied, experimental context, and source.
+
+A match is a link to published evidence, not proof that the uploaded
+sample has the same biological activity. No match means only that
+the sequence was not found in this limited reference list.
+
+Some reference entries were selected after reviewing the sheep-kefir
+test dataset, so that dataset is not an independent assessment of
+the reference list's coverage.
