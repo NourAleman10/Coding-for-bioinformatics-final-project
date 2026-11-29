@@ -321,7 +321,6 @@ server <- function(input, output, session) {
     selected_data()
   })
   
-  output$overlap_table <- renderTable({
     output$evidence_table <- renderTable({
       # Read the published peptide reference list
       evidence <- read.csv(
@@ -380,6 +379,7 @@ server <- function(input, output, session) {
       results$adjusted_p <- p.adjust(results$p_value, method = "BH")
       results
     })
+    output$overlap_table <- renderTable({
     result <- as.data.frame(table(overlap_details()$groups_measured))
     names(result) <- c("groups_measured", "peptide_count")
     result
