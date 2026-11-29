@@ -95,3 +95,17 @@ the sequence was not found in this limited reference list.
 Some reference entries were selected after reviewing the sheep-kefir
 test dataset, so that dataset is not an independent assessment of
 the reference list's coverage.
+## Validation
+
+The example pipeline and Shiny app were run from a fresh GitHub copy
+on the same computer, using the packages already installed.
+
+The app's upload, sample summaries, overlap, and evidence lookup were
+checked with a small synthetic dataset and an adapted published
+sheep-kefir peptide dataset.
+
+Sheep-kefir study:
+https://doi.org/10.3390/foods12152974
+
+Original peptide data:
+https://www.ebi.ac.uk/pride/archive/projects/PXD044067
