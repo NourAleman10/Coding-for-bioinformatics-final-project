@@ -146,3 +146,4 @@ test_results$adjusted_p <- p.adjust(test_results$p_value, method = "BH")
 write.csv(test_results, "results/tables/statistical_tests.csv",
           row.names = FALSE)
 print(test_results)
+# ChatGPT helped draft and explain this script; I ran it and checked the results.

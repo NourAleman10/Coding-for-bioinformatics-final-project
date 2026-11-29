@@ -16,3 +16,4 @@ python scripts/prepare_data.py 2>&1 | tee -a logs/pipeline.log
 Rscript scripts/analyze_data.R 2>&1 | tee -a logs/pipeline.log
 
 echo "Analysis complete" | tee -a logs/pipeline.log
+# ChatGPT helped draft and explain this pipeline; I ran and tested it.

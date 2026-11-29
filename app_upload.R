@@ -400,3 +400,4 @@ server <- function(input, output, session) {
 }
 
 shinyApp(ui = ui, server = server)
+# ChatGPT helped draft and explain this app; I tested its features and outputs.

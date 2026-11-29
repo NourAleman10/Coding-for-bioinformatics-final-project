@@ -40,3 +40,4 @@ peptides.to_csv("data/processed/peptides.csv", index=False)
 print("Original rows:", len(data))
 print("Unique peptide sequences:", len(peptides))
 print("Saved: data/processed/peptides.csv")
+# ChatGPT helped draft and explain this script; I ran it and checked its output.

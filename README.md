@@ -109,3 +109,12 @@ https://doi.org/10.3390/foods12152974
 
 Original peptide data:
 https://www.ebi.ac.uk/pride/archive/projects/PXD044067
+## AI use and human contribution
+
+ChatGPT helped draft and explain code, suggest workflow steps,
+identify sources, and troubleshoot errors. I chose the project
+direction and features, organized the files, ran the scripts,
+examined the results, and tested the app and pipeline.
+
+I checked the example data, a synthetic upload, an adapted published
+dataset, and a fresh GitHub copy on the same computer.
